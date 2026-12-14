@@ -920,7 +920,7 @@ header h1{max-width:20ch;text-wrap:balance}
   <section id="work" class="locked">
     <div class="gate gate-wide">
       <h2>Work</h2>
-      <p class="hint">Select an area to view its projects.</p>
+      <p class="hint">Open an area below to see its projects.</p>
       <ul class="cats">
 <li tabindex="0" class="purple"><span>Cabify</span><div class="cb"><b>Rider growth</b><p class="desc">Engagement and reactivation.</p></div>
         <svg class="wm" viewBox="0 0 240 210" aria-hidden="true">
@@ -1017,7 +1017,7 @@ header h1{max-width:20ch;text-wrap:balance}
   var dlg=document.getElementById('gate-dlg'),target='cat-rider',unlocked=false;
   function unlock(p){var html=p.h;dlg.close();
     var work=document.getElementById('work');
-    work.insertAdjacentHTML('beforeend',html);unlocked=true;document.querySelector('.gate .hint').textContent='Select an area to jump to its projects.';
+    work.insertAdjacentHTML('beforeend',html);unlocked=true;document.querySelector('.gate .hint').textContent='Open an area below to jump to its projects.';
     var sc=document.createElement('script');sc.textContent=p.j;document.body.appendChild(sc);
     document.getElementById('count').hidden=false;
     var tg=document.getElementById(target);(tg||work).scrollIntoView();
