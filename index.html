@@ -1015,12 +1015,12 @@ header h1{max-width:20ch;text-wrap:balance}
     return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},key,ct)));
   }
   var dlg=document.getElementById('gate-dlg'),target='cat-rider',unlocked=false;
-  function unlock(p){var html=p.h;dlg.close();
+  function unlock(p,quiet){var html=p.h;dlg.close();
     var work=document.getElementById('work');
     work.insertAdjacentHTML('beforeend',html);unlocked=true;document.querySelector('.gate .hint').textContent='Open an area below to jump to its projects.';
     var sc=document.createElement('script');sc.textContent=p.j;document.body.appendChild(sc);
     document.getElementById('count').hidden=false;
-    var tg=document.getElementById(target);(tg||work).scrollIntoView();
+    if(!quiet){var tg=document.getElementById(target);(tg||work).scrollIntoView()}
   }
   var ids=['cat-rider','cat-trust','cat-fleet','cat-super'];
   function openGate(i){target=ids[i];if(unlocked){document.getElementById(target).scrollIntoView({behavior:'smooth'});return}err.hidden=true;dlg.showModal();pw.focus()}
@@ -1049,8 +1049,10 @@ header h1{max-width:20ch;text-wrap:balance}
     var html=null;
     try{html=await decrypt(pw.value)}catch(x){html=null}
     if(html===null){err.hidden=false;pw.select();btn.disabled=false;return}
+    try{localStorage.setItem('pf-pw',pw.value)}catch(_){}
     unlock(html);
   });
+  try{var sp=localStorage.getItem('pf-pw');if(sp)decrypt(sp).then(function(h){unlock(h,true)},function(){try{localStorage.removeItem('pf-pw')}catch(_){}})}catch(_){}
 })();
 </script>
 
