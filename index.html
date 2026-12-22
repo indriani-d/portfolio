@@ -1116,7 +1116,7 @@ header h1{max-width:20ch;text-wrap:balance}
   .cat article,.cat .story,.cat .phones,.cat figure{min-width:0;max-width:100%}
   /* every phone mockup matches Pick a Side: 281px wide, centred, no zoom */
   #work article>.phones .rail{justify-content:center}
-  #work article>.phones .shot,#work article>.phones .shot:has(.track),#work article>.phones.pas .shot,#work article>.phones.fow .shot,#work article>.phones.aida .shot,#work article>.phones.keyless .shot{width:281px!important;max-width:100%;margin-left:auto!important;margin-right:auto!important;zoom:1!important}
+  #work article>.phones .shot,#work article>.phones .shot:has(.track),#work article>.phones.pas .shot,#work article>.phones.fow .shot,#work article>.phones.aida .shot,#work article>.phones.keyless .shot{width:min(281px,100%)!important;max-width:100%;margin-left:auto!important;margin-right:auto!important;justify-self:center;zoom:1!important}
   #work article>.phones .email{width:100%;max-width:281px;margin-left:auto;margin-right:auto;zoom:1!important}
   #work article>.phones .shot .track{max-width:100%}
 }
