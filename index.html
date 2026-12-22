@@ -1097,4 +1097,26 @@ header h1{max-width:20ch;text-wrap:balance}
 })();
 </script>
 
+<style id="mobile-fix">
+.cats{margin-bottom:40px}
+.cats+.cat,.cats~.cat:first-of-type{margin-top:0}
+@media (max-width:760px){
+  body{overflow-x:clip}
+  .cats li{min-height:0;gap:20px}
+  .cats li .wm{width:44%;right:14px;top:14px}
+  .cats .cb{margin-top:84px}
+  .cat{padding-left:0}
+  .cat>*{min-width:0;max-width:100%}
+  .cat-head{position:static;width:auto;height:auto;border-left:0;border-top:3px solid var(--c);border-radius:8px;margin:0 0 12px;scroll-margin-top:72px}
+  .cat-head .lab{position:static;writing-mode:horizontal-tb;transform:none;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:12px;width:auto;height:auto;margin:0;padding:12px 16px}
+  .cat-head h2{font-size:1.3rem}
+  .cat .story .result b{font-size:clamp(2.4rem,13vw,3.7rem);white-space:normal}
+  .cat article,.cat .story,.cat .phones,.cat figure{min-width:0;max-width:100%}
+  /* every phone mockup matches Pick a Side: 281px wide, centred, no zoom */
+  #work article>.phones .rail{justify-content:center}
+  #work article>.phones .shot,#work article>.phones .shot:has(.track),#work article>.phones.pas .shot,#work article>.phones.fow .shot,#work article>.phones.aida .shot,#work article>.phones.keyless .shot{width:281px!important;max-width:100%;margin-left:auto!important;margin-right:auto!important;zoom:1!important}
+  #work article>.phones .email{width:100%;max-width:281px;margin-left:auto;margin-right:auto;zoom:1!important}
+  #work article>.phones .shot .track{max-width:100%}
+}
+</style>
 </body></html>
